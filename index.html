@@ -125,7 +125,7 @@ const DEFAULTS = {
 };
 const $ = s => document.querySelector(s);
 const DEFAULT_API_URL = ""; // Tempel URL Web App /exec di sini agar semua pengunjung otomatis membaca Google Sheets.
-let apiUrl = localStorage.getItem("digitab_gas_url") || DEFAULT_API_URL;
+let apiUrl = "https://script.google.com/macros/s/AKfycbyEibDx7T0_1tfdl6HCVJWxqw3K3NB8O3Z7aHm-rLH_OKIKCssur5q_BAS0me2JlKuYzg/exec";
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.remove("hide");setTimeout(()=>el.classList.add("hide"),2800)}
 function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
 function setText(id,value){const el=$(id);if(el && value!==undefined && value!==null)el.textContent=value}
