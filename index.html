@@ -79,10 +79,50 @@
       border-color: #d9def8;
       box-shadow: 0 26px 50px -24px rgba(92, 76, 226, 0.28);
     }
+    :where(.icon-detail) {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .icon-detail {
+      cursor: pointer;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .icon-detail:hover {
+      transform: scale(1.04);
+    }
+    .icon-detail:focus-visible {
+      outline: 3px solid var(--violet);
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
     .card-art-0 { background: linear-gradient(135deg, #8edccb 0%, #60b4f2 52%, #5c7cf6 100%); }
     .card-art-1 { background: linear-gradient(135deg, #6da7f5 0%, #7d6ef4 54%, #c46ee8 100%); }
     .card-art-2 { background: linear-gradient(135deg, #83d7cb 0%, #5ba8f0 56%, #6873f5 100%); }
     .card-art-3 { background: linear-gradient(135deg, #7f97f6 0%, #9b73f5 52%, #e07ad9 100%); }
+    .category-img-card {
+      background: #ffffff;
+      border: 1px solid #e7ebf4;
+      padding: 6px;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px -24px rgba(27, 31, 59, 0.2);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .category-img-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      border-color: #d2d8f8;
+      box-shadow: 0 28px 54px -22px rgba(92, 76, 226, 0.34);
+    }
+    .category-img-card:focus-visible {
+      outline: 3px solid var(--violet);
+      outline-offset: 4px;
+    }
+    .category-img-card img {
+      transition: transform .35s ease;
+    }
+    .category-img-card:hover img {
+      transform: scale(1.03);
+    }
 
     .iso-stage {
       perspective: 1400px;
@@ -104,21 +144,6 @@
     @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-9px); }
-    }
-    .icon-detail {
-      cursor: pointer;
-      background: transparent;
-      border: 0;
-      padding: 0;
-      transition: transform .2s ease, opacity .2s ease;
-    }
-    .icon-detail:hover {
-      transform: scale(1.06);
-    }
-    .icon-detail:focus-visible {
-      outline: 3px solid var(--violet);
-      outline-offset: 4px;
-      border-radius: 12px;
     }
     .banner-grad {
       background:
@@ -369,53 +394,33 @@
         <p class="mt-3 text-[15px] text-[#6c7288]">Pilih kategori yang sesuai dengan tujuan belajar, mengajar, atau berkarya Anda.</p>
       </div>
 
-      <div id="categoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
-          <button type="button" class="icon-detail card-art-0 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="Perangkat Pembelajaran" data-info-key="perangkat-pembelajaran" data-info-description="Modul ajar, LKPD, asesmen, dan perangkat guru untuk mendukung perencanaan serta pelaksanaan pembelajaran." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Perangkat Pembelajaran">
-            <span class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/15"></span>
-            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">📚</span>
+      <div id="categoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="flex">
+          <button type="button" class="icon-detail category-img-card group w-full rounded-3xl overflow-hidden aspect-[15/16] p-1.5 bg-white" data-info-title="Perangkat Pembelajaran" data-info-key="perangkat-pembelajaran" data-info-description="Modul ajar, LKPD, asesmen, dan perangkat guru untuk mendukung perencanaan serta pelaksanaan pembelajaran." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Perangkat Pembelajaran">
+            <img src="images/perangkat-pembelajaran.jpg" alt="Perangkat Pembelajaran — Modul ajar, LKPD, asesmen, dan perangkat guru" class="w-full h-full object-contain rounded-2xl" loading="lazy">
+            <span class="sr-only">Perangkat Pembelajaran</span>
           </button>
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="font-bold text-[19px] text-[#1b1f3b]">Perangkat Pembelajaran</h3>
-            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Modul ajar, LKPD, asesmen, dan perangkat guru.</p>
-            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="Perangkat Pembelajaran" data-info-key="perangkat-pembelajaran" data-info-description="Modul ajar, LKPD, asesmen, dan perangkat guru untuk mendukung perencanaan serta pelaksanaan pembelajaran." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
-          </div>
         </article>
 
-        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
-          <button type="button" class="icon-detail card-art-1 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="E-book &amp; Referensi" data-info-key="ebook-referensi" data-info-description="Bahan bacaan digital yang memuat wawasan, literasi, pengetahuan, dan pengembangan diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan E-book &amp; Referensi">
-            <span class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-white/15"></span>
-            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">📖</span>
+        <article class="flex">
+          <button type="button" class="icon-detail category-img-card group w-full rounded-3xl overflow-hidden aspect-[15/16] p-1.5 bg-white" data-info-title="E-book &amp; Referensi" data-info-key="ebook-referensi" data-info-description="Bahan bacaan digital yang memuat wawasan, literasi, pengetahuan, dan pengembangan diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan E-book &amp; Referensi">
+            <img src="images/ebook-referensi.jpg" alt="E-book &amp; Referensi — Wawasan, literasi, dan pengembangan diri" class="w-full h-full object-contain rounded-2xl" loading="lazy">
+            <span class="sr-only">E-book &amp; Referensi</span>
           </button>
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="font-bold text-[19px] text-[#1b1f3b]">E-book &amp; Referensi</h3>
-            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Wawasan, literasi, dan pengembangan diri.</p>
-            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="E-book &amp; Referensi" data-info-key="ebook-referensi" data-info-description="Bahan bacaan digital yang memuat wawasan, literasi, pengetahuan, dan pengembangan diri." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
-          </div>
         </article>
 
-        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
-          <button type="button" class="icon-detail card-art-2 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="Tools &amp; Template" data-info-key="tools-template" data-info-description="Alat bantu digital dan template siap pakai untuk mendukung pekerjaan guru, pengelolaan kegiatan, dan produktivitas." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Tools &amp; Template">
-            <span class="absolute right-4 top-3 w-12 h-12 rounded-full bg-white/20"></span>
-            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">🧩</span>
+        <article class="flex">
+          <button type="button" class="icon-detail category-img-card group w-full rounded-3xl overflow-hidden aspect-[15/16] p-1.5 bg-white" data-info-title="Tools &amp; Template" data-info-key="tools-template" data-info-description="Alat bantu digital dan template siap pakai untuk mendukung pekerjaan guru, pengelolaan kegiatan, dan produktivitas." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Tools &amp; Template">
+            <img src="images/tools-template.jpg" alt="Tools &amp; Template — Alat bantu digital untuk kerja lebih efektif" class="w-full h-full object-contain rounded-2xl" loading="lazy">
+            <span class="sr-only">Tools &amp; Template</span>
           </button>
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="font-bold text-[19px] text-[#1b1f3b]">Tools &amp; Template</h3>
-            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Alat bantu digital untuk kerja lebih efektif.</p>
-            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="Tools &amp; Template" data-info-key="tools-template" data-info-description="Alat bantu digital dan template siap pakai untuk mendukung pekerjaan guru, pengelolaan kegiatan, dan produktivitas." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
-          </div>
         </article>
 
-        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
-          <button type="button" class="icon-detail card-art-3 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="Kreativitas &amp; Growth" data-info-key="kreativitas-growth" data-info-description="Inspirasi dan sumber daya untuk mengembangkan kreativitas serta potensi diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Kreativitas &amp; Growth">
-            <span class="absolute -left-5 -bottom-5 w-20 h-20 rounded-full bg-white/15"></span>
-            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">🌱</span>
+        <article class="flex">
+          <button type="button" class="icon-detail category-img-card group w-full rounded-3xl overflow-hidden aspect-[15/16] p-1.5 bg-white" data-info-title="Kreativitas &amp; Growth" data-info-key="kreativitas-growth" data-info-description="Inspirasi dan sumber daya untuk mengembangkan kreativitas serta potensi diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Kreativitas &amp; Growth">
+            <img src="images/kreativitas-growth.jpg" alt="Kreativitas &amp; Growth — Inspirasi untuk bertumbuh dan menghasilkan karya" class="w-full h-full object-contain rounded-2xl" loading="lazy">
+            <span class="sr-only">Kreativitas &amp; Growth</span>
           </button>
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="font-bold text-[19px] text-[#1b1f3b]">Kreativitas &amp; Growth</h3>
-            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Inspirasi untuk bertumbuh dan menghasilkan karya.</p>
-            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="Kreativitas &amp; Growth" data-info-key="kreativitas-growth" data-info-description="Inspirasi dan sumber daya untuk mengembangkan kreativitas serta potensi diri." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
-          </div>
         </article>
       </div>
     </div>
@@ -643,15 +648,48 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
+const CATEGORY_IMAGES = {
+  "perangkat-pembelajaran": "images/perangkat-pembelajaran.jpg",
+  "ebook-referensi": "images/ebook-referensi.jpg",
+  "tools-template": "images/tools-template.jpg",
+  "kreativitas-growth": "images/kreativitas-growth.jpg"
+};
+
+function getCategoryImage(category, key) {
+  const custom = category && (category.imageUrl || category.image);
+  if (custom) {
+    const safe = safeUrl(custom);
+    if (safe !== "#") return safe;
+  }
+  const normalizedKey = slugify(key || "");
+  if (CATEGORY_IMAGES[normalizedKey]) return CATEGORY_IMAGES[normalizedKey];
+  const nameSlug = slugify((category && category.name) || "");
+  if (CATEGORY_IMAGES[nameSlug]) return CATEGORY_IMAGES[nameSlug];
+  if (nameSlug.includes("perangkat") || nameSlug.includes("pembelajaran") || nameSlug.includes("modul")) return CATEGORY_IMAGES["perangkat-pembelajaran"];
+  if (nameSlug.includes("ebook") || nameSlug.includes("e-book") || nameSlug.includes("referensi")) return CATEGORY_IMAGES["ebook-referensi"];
+  if (nameSlug.includes("tool") || nameSlug.includes("template")) return CATEGORY_IMAGES["tools-template"];
+  if (nameSlug.includes("kreativitas") || nameSlug.includes("growth")) return CATEGORY_IMAGES["kreativitas-growth"];
+  return "";
+}
+
 function renderCategories(items) {
   if (!items?.length) return;
   const grid = $("#categoryGrid");
   if (!grid) return;
   grid.innerHTML = items.map((c, idx) => {
     const key = c.contentId || slugify(c.name);
-    const artClass = `card-art-${idx % 4}`;
     const title = escapeHtml(c.name || "Kategori");
     const desc = escapeHtml(c.description || "Informasi kategori DIGITAB.");
+    const imgSrc = getCategoryImage(c, key);
+    if (imgSrc) {
+      return `<article class="flex">
+        <button type="button" class="icon-detail category-img-card group w-full rounded-3xl overflow-hidden aspect-[15/16] p-1.5 bg-white" data-info-key="${escapeHtml(key)}" data-info-title="${title}" data-info-description="${desc}" data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan ${title}">
+          <img src="${escapeHtml(imgSrc)}" alt="${title} — ${desc}" class="w-full h-full object-contain rounded-2xl" loading="lazy">
+          <span class="sr-only">${title}</span>
+        </button>
+      </article>`;
+    }
+    const artClass = `card-art-${idx % 4}`;
     const icon = escapeHtml(c.icon || "✦");
     return `<article class="service-card rounded-2xl overflow-hidden flex flex-col">
       <button type="button" class="icon-detail ${artClass} h-40 w-full grid place-items-center relative overflow-hidden" data-info-key="${escapeHtml(key)}" data-info-title="${title}" data-info-description="${desc}" data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan ${title}">
