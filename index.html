@@ -1,104 +1,545 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b25">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c5ce7">
   <meta name="description" content="DIGITAB — ruang belajar dan berkarya melalui produk digital untuk pendidikan, pengembangan diri, dan kreativitas.">
   <title>DIGITAB — Digital for Learn</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--forest:#102b25;--green:#1f5545;--mint:#d9f4e8;--lime:#c6f36a;--cream:#f7f7f0;--ink:#18241f}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
-    h1,h2,h3,.brand{font-family:Manrope,sans-serif}.hero-bg{background:radial-gradient(circle at 80% 15%,#356d56 0,transparent 32%),linear-gradient(125deg,#102b25 0%,#173c31 60%,#245541 100%)}
-    .glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(14px)}
-    .product-card{transition:transform .25s,box-shadow .25s}.product-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,43,37,.12)}
-    .icon-detail{cursor:pointer;background:transparent;border:0;padding:0;line-height:1;transition:transform .2s,opacity .2s}.icon-detail:hover{transform:scale(1.08);opacity:.82}.icon-detail:focus-visible{outline:3px solid #1f5545;outline-offset:5px;border-radius:12px}
-    .pill{border:1px solid #d8e4da;background:#fff}.section-kicker{letter-spacing:.16em}
-    .dot-grid{background-image:radial-gradient(rgba(198,243,106,.45) 1px,transparent 1px);background-size:17px 17px}
-    .btn-primary{background:var(--lime);color:var(--forest)}.btn-primary:hover{background:#d6ff83}
-    .btn-outline{border:1px solid rgba(255,255,255,.35);color:white}.btn-outline:hover{background:rgba(255,255,255,.1)}
-    .toast{transition:opacity .25s,transform .25s}.toast.hide{opacity:0;transform:translateY(10px);pointer-events:none}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    :root {
+      --ink: #1b1f3b;
+      --muted: #6c7288;
+      --violet: #6c5ce7;
+      --violet-dark: #5849d6;
+      --indigo: #5b6ef5;
+      --mint: #7fd8c7;
+      --surface: #f5f7fc;
+      --border: #e7ebf4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    #heroTitle span {
+      background: linear-gradient(135deg, #6253e8 0%, #8f62f5 55%, #b565e8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+    }
+    .hero-surface {
+      background:
+        radial-gradient(circle at 76% 38%, rgba(127, 216, 199, 0.24) 0%, rgba(108, 92, 231, 0.14) 32%, transparent 62%),
+        radial-gradient(circle at 12% 18%, rgba(108, 92, 231, 0.06) 0%, transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #f5f7ff 78%, #eef1fd 100%);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6f5ef0 0%, #5c4ce2 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 24px -8px rgba(108, 92, 231, 0.48);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px -8px rgba(108, 92, 231, 0.56);
+      filter: brightness(1.04);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #e4e8f3;
+      box-shadow: 0 8px 20px -10px rgba(27, 31, 59, 0.14);
+      transition: transform .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: #c9d1f2;
+      color: var(--violet);
+      box-shadow: 0 12px 24px -10px rgba(108, 92, 231, 0.22);
+    }
+    .service-card, .product-card {
+      background: #ffffff;
+      border: 1px solid #edf0f8;
+      box-shadow: 0 16px 40px -22px rgba(27, 31, 59, 0.16);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .service-card:hover, .product-card:hover {
+      transform: translateY(-6px);
+      border-color: #d9def8;
+      box-shadow: 0 26px 50px -24px rgba(92, 76, 226, 0.28);
+    }
+    .card-art-0 { background: linear-gradient(135deg, #8edccb 0%, #60b4f2 52%, #5c7cf6 100%); }
+    .card-art-1 { background: linear-gradient(135deg, #6da7f5 0%, #7d6ef4 54%, #c46ee8 100%); }
+    .card-art-2 { background: linear-gradient(135deg, #83d7cb 0%, #5ba8f0 56%, #6873f5 100%); }
+    .card-art-3 { background: linear-gradient(135deg, #7f97f6 0%, #9b73f5 52%, #e07ad9 100%); }
+
+    .iso-stage {
+      perspective: 1400px;
+    }
+    .iso-board {
+      transform: rotateY(-12deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      box-shadow:
+        22px 32px 60px -24px rgba(68, 76, 158, 0.28),
+        0 6px 24px -6px rgba(108, 92, 231, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform .45s ease;
+    }
+    .iso-stage:hover .iso-board {
+      transform: rotateY(-6deg) rotateX(2deg) translateY(-4px);
+    }
+    .float-slow { animation: floatY 5.5s ease-in-out infinite; }
+    .float-mid { animation: floatY 4.5s ease-in-out infinite reverse; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .icon-detail {
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .icon-detail:hover {
+      transform: scale(1.06);
+    }
+    .icon-detail:focus-visible {
+      outline: 3px solid var(--violet);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+    .banner-grad {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(130, 224, 210, 0.36) 0%, transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(212, 114, 232, 0.32) 0%, transparent 42%),
+        linear-gradient(135deg, #5668ee 0%, #6d5ce7 52%, #8d62ec 100%);
+    }
+    .toast {
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.hide {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    @media (max-width: 1023px) {
+      .iso-board { transform: none; }
+      .iso-stage:hover .iso-board { transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
-<header class="sticky top-0 z-40 bg-[#102b25]/95 text-white backdrop-blur border-b border-white/10">
-  <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between gap-3">
-    <a href="#" class="flex items-center gap-3 shrink-0">
-      <span class="w-10 h-10 rounded-xl bg-[#c6f36a] text-[#102b25] grid place-items-center font-extrabold text-xl">D</span>
-      <span><span id="navBrand" class="brand block font-extrabold tracking-[.18em] text-lg">DIGITAB</span><span id="navTagline" class="block text-[10px] tracking-[.22em] text-emerald-100/70 uppercase">Digital for Learn</span></span>
+
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#edf0f8]">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[78px] flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3 shrink-0 group">
+      <span class="w-10 h-10 rounded-xl bg-[#1b1f3b] text-white grid place-items-center shadow-md shadow-[#1b1f3b]/15">
+        <svg viewBox="0 0 28 28" class="w-6 h-6" fill="none" aria-hidden="true">
+          <path d="M14 3.2L23.2 8.5V19.5L14 24.8L4.8 19.5V8.5L14 3.2Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="14" cy="14" r="3.6" fill="white"/>
+        </svg>
+      </span>
+      <span class="leading-tight">
+        <span id="navBrand" class="brand block font-extrabold tracking-tight text-[19px] text-[#1b1f3b]">DIGITAB</span>
+        <span id="navTagline" class="block text-[10px] font-semibold tracking-[.16em] text-[#7c8399] uppercase">Digital for Learn</span>
+      </span>
     </a>
-    <div class="hidden md:flex items-center gap-8 text-sm text-emerald-50/85">
-      <a href="#tentang" class="hover:text-[#c6f36a]">Tentang</a><a href="#kategori" class="hover:text-[#c6f36a]">Kategori</a><a href="#unggulan" class="hover:text-[#c6f36a]">Produk</a><a href="#kontak" class="hover:text-[#c6f36a]">Kontak</a>
+
+    <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#4a5068]">
+      <a href="#beranda" class="hover:text-[#6c5ce7] transition-colors">Beranda</a>
+      <a href="#kategori" class="hover:text-[#6c5ce7] transition-colors">Layanan</a>
+      <a href="#tentang" class="hover:text-[#6c5ce7] transition-colors">Tentang</a>
+      <a href="#unggulan" class="hover:text-[#6c5ce7] transition-colors">Produk</a>
+      <a href="#kontak" class="hover:text-[#6c5ce7] transition-colors">Kontak</a>
     </div>
-    <a id="navCta" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="btn-primary rounded-full px-5 py-2.5 text-sm font-bold shrink-0">Jelajahi Toko <span aria-hidden="true">↗</span></a>
+
+    <a id="navCta" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="btn-primary rounded-lg px-5 py-2.5 text-sm font-semibold shrink-0 inline-flex items-center gap-1.5">
+      Jelajahi Toko <span aria-hidden="true">↗</span>
+    </a>
   </nav>
 </header>
 
 <main>
-<section class="hero-bg text-white relative overflow-hidden">
-  <div class="absolute inset-0 dot-grid opacity-30 pointer-events-none"></div>
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 md:py-28 grid lg:grid-cols-[1.08fr_.92fr] gap-14 items-center relative">
-    <div>
-      <div class="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs text-emerald-50 mb-7"><span class="w-2 h-2 rounded-full bg-[#c6f36a]"></span><span id="heroEyebrow">DIGITAL PRODUCTS • LEARNING • CREATIVITY</span></div>
-      <h1 id="heroTitle" class="text-5xl sm:text-6xl lg:text-[68px] leading-[1.08] font-extrabold tracking-tight max-w-3xl">Belajar, berkarya, dan bertumbuh <span class="text-[#c6f36a]">tanpa batas.</span></h1>
-      <p id="heroSubtitle" class="mt-7 text-lg leading-8 text-emerald-50/80 max-w-xl">Temukan produk digital pilihan untuk mendukung pembelajaran, pengembangan diri, dan kreativitas di era digital.</p>
-      <div class="mt-9 flex flex-wrap gap-3"><a id="heroCta" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="btn-primary rounded-full px-7 py-4 font-extrabold">Temukan Produk <span aria-hidden="true">↗</span></a><a href="#tentang" class="btn-outline rounded-full px-7 py-4 font-bold">Kenali DIGITAB</a></div>
-      <div class="mt-12 flex items-center gap-7 text-sm text-emerald-50/75"><div><strong class="block text-2xl text-white">Praktis</strong><span>akses digital</span></div><div class="w-px h-10 bg-white/20"></div><div><strong class="block text-2xl text-white">Fleksibel</strong><span>belajar kapan saja</span></div><div class="w-px h-10 bg-white/20"></div><div><strong class="block text-2xl text-white">Bermanfaat</strong><span>untuk bertumbuh</span></div></div>
+  <!-- HERO -->
+  <section id="beranda" class="hero-surface relative overflow-hidden">
+    <!-- Subtle floating geometric dots -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute top-16 right-[46%] w-2.5 h-2.5 rounded-full bg-[#8e7cf7]/40"></div>
+      <div class="absolute top-36 right-[14%] w-3 h-3 rounded-full bg-[#7fd8c7]/60"></div>
+      <div class="absolute bottom-28 left-[44%] w-2 h-2 rounded-full bg-[#6d9df6]/40"></div>
+      <div class="absolute top-24 left-[8%] w-36 h-36 rounded-full bg-[#6c5ce7]/[0.04] blur-2xl"></div>
     </div>
-    <div class="relative max-w-xl mx-auto w-full">
-      <div class="absolute -inset-5 rounded-[2.5rem] border border-white/10 rotate-3 pointer-events-none"></div>
-      <div class="glass rounded-[2rem] p-6 sm:p-8 relative shadow-2xl">
-        <div class="flex items-center justify-between mb-8"><span class="text-xs tracking-[.2em] text-emerald-100/70 font-bold">DIGITAB COLLECTION</span><span class="rounded-full bg-[#c6f36a] text-[#102b25] px-3 py-1 text-xs font-extrabold">CURATED</span></div>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="bg-[#f3e8ce] text-[#24372d] rounded-2xl p-5 min-h-44 flex flex-col justify-between"><button type="button" class="icon-detail text-3xl self-start" data-info-title="Learning" data-info-key="learning" data-info-description="Modul dan perangkat ajar digital untuk membantu guru merencanakan, melaksanakan, dan mengevaluasi pembelajaran." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Learning">📚</button><div><p class="font-extrabold text-lg">Learning</p><p class="text-xs opacity-70">Modul &amp; perangkat ajar</p></div></div>
-          <div class="bg-[#d9f4e8] text-[#24372d] rounded-2xl p-5 min-h-44 flex flex-col justify-between translate-y-7"><button type="button" class="icon-detail text-3xl self-start" data-info-title="Knowledge" data-info-key="knowledge" data-info-description="E-book dan referensi digital untuk memperluas wawasan, meningkatkan literasi, serta mendukung pengembangan diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Knowledge">✦</button><div><p class="font-extrabold text-lg">Knowledge</p><p class="text-xs opacity-70">E-book &amp; wawasan</p></div></div>
-          <div class="bg-[#c6f36a] text-[#24372d] rounded-2xl p-5 min-h-44 flex flex-col justify-between"><button type="button" class="icon-detail text-3xl self-start" data-info-title="Digital Tools" data-info-key="digital-tools" data-info-description="Generator, template, dan alat bantu digital untuk membuat pekerjaan pendidikan maupun produktivitas menjadi lebih efektif." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Digital Tools">⚡</button><div><p class="font-extrabold text-lg">Digital Tools</p><p class="text-xs opacity-70">Generator &amp; template</p></div></div>
-          <div class="bg-[#e5ddf7] text-[#24372d] rounded-2xl p-5 min-h-44 flex flex-col justify-between translate-y-7"><button type="button" class="icon-detail text-3xl self-start" data-info-title="Growth" data-info-key="growth" data-info-description="Konten dan sumber daya untuk mengembangkan potensi, kreativitas, karakter, dan kebiasaan bertumbuh." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Growth">🌱</button><div><p class="font-extrabold text-lg">Growth</p><p class="text-xs opacity-70">Pengembangan diri</p></div></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-14 pb-24 md:pt-20 md:pb-32 grid lg:grid-cols-[0.95fr_1.05fr] gap-12 lg:gap-10 items-center relative z-10">
+      <!-- Left Copy -->
+      <div class="max-w-xl">
+        <div class="inline-flex items-center gap-2 rounded-full bg-white border border-[#e5e9f5] px-3.5 py-1.5 text-[11px] font-bold tracking-[.12em] text-[#5e52d8] shadow-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#7fd8c7] to-[#6c5ce7]"></span>
+          <span id="heroEyebrow">DIGITAL PRODUCTS • LEARNING • CREATIVITY</span>
         </div>
-        <div class="mt-12 flex items-center justify-between border-t border-white/15 pt-5 text-xs text-emerald-50/70"><span>Ideas into useful digital experiences.</span><span>01 / 04</span></div>
+
+        <h1 id="heroTitle" class="text-[42px] sm:text-5xl lg:text-[58px] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#1b1f3b]">
+          Belajar, berkarya, dan bertumbuh <span>tanpa batas.</span>
+        </h1>
+
+        <p id="heroSubtitle" class="mt-6 text-[16px] sm:text-[17px] leading-7 text-[#6c7288] max-w-md">
+          Temukan produk digital pilihan untuk mendukung pembelajaran, pengembangan diri, dan kreativitas di era digital.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a id="heroCta" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="btn-primary rounded-lg px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2">
+            Temukan Produk <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#tentang" class="btn-secondary rounded-lg px-7 py-3.5 text-sm font-semibold inline-flex items-center">
+            Kenali DIGITAB
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6 text-xs text-[#6c7288]">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#e9e6ff] text-[#6c5ce7] grid place-items-center font-bold">✓</span>
+            <span><strong class="text-[#1b1f3b]">Praktis</strong> — akses digital</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#def6f1] text-[#299482] grid place-items-center font-bold">✓</span>
+            <span><strong class="text-[#1b1f3b]">Fleksibel</strong> — belajar kapan saja</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#fce9f6] text-[#c048aa] grid place-items-center font-bold">✓</span>
+            <span><strong class="text-[#1b1f3b]">Bermanfaat</strong> — siap pakai</span>
+          </div>
+        </div>
       </div>
-      <div class="absolute -right-7 -top-8 w-20 h-20 rounded-full bg-[#c6f36a] text-[#102b25] grid place-items-center text-3xl shadow-xl pointer-events-none" aria-hidden="true">✳</div>
+
+      <!-- Right 3D Isometric Dashboard Illustration with Interactive DIGITAB Widgets -->
+      <div class="iso-stage relative mx-auto w-full max-w-[560px] py-4">
+        <!-- Soft pastel glow backdrop -->
+        <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-[#7fd8c7]/25 via-[#7c9cf7]/20 to-[#c984f2]/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Floating chat/check pill top-left -->
+        <div class="float-slow hidden sm:flex absolute -left-5 top-20 z-20 w-14 h-14 rounded-full bg-gradient-to-br from-[#89dfd0] to-[#4e9ce6] shadow-xl shadow-[#4e9ce6]/30 items-center justify-center text-white pointer-events-none" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+
+        <!-- Floating pink message pill top-right -->
+        <div class="float-mid hidden sm:flex absolute -right-4 top-12 z-20 w-16 h-10 rounded-2xl bg-gradient-to-r from-[#f076c5] to-[#b56bf2] shadow-lg shadow-[#c068dc]/30 items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          <span class="w-5 h-1.5 rounded-full bg-white/80"></span>
+        </div>
+
+        <!-- Main tilted white glass dashboard board -->
+        <div class="iso-board relative rounded-[26px] bg-white/95 border border-white overflow-hidden">
+          <!-- Gradient browser top bar -->
+          <div class="h-12 px-5 bg-gradient-to-r from-[#7ed8c9] via-[#5fa0f2] to-[#735ef0] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/60"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/40"></span>
+              <span class="ml-2 text-[11px] font-bold tracking-[.14em] text-white/95 uppercase">DIGITAB Workspace</span>
+            </div>
+            <span class="rounded-full bg-white/25 backdrop-blur px-2.5 py-0.5 text-[10px] font-bold text-white tracking-wider">CURATED</span>
+          </div>
+
+          <!-- 4 Interactive Pillar Cards inside the dashboard -->
+          <div class="p-5 sm:p-6 bg-gradient-to-b from-[#fafbff] to-[#f4f6fd] grid grid-cols-2 gap-4">
+            <!-- Learning -->
+            <button type="button" class="icon-detail text-left rounded-2xl bg-white border border-[#edf0f8] p-4 shadow-sm hover:shadow-md flex flex-col justify-between min-h-[146px]" data-info-title="Learning" data-info-key="learning" data-info-description="Modul dan perangkat ajar digital untuk membantu guru merencanakan, melaksanakan, dan mengevaluasi pembelajaran." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Learning">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#88dfd0] to-[#4fa4ee] text-white grid place-items-center text-lg shadow-sm">📚</span>
+                <span class="text-[10px] font-bold text-[#3f9888] bg-[#e6f8f4] px-2 py-0.5 rounded-full">01</span>
+              </div>
+              <div class="mt-3 w-full">
+                <div class="flex items-end gap-1.5 h-9 mb-2.5" aria-hidden="true">
+                  <span class="w-3 h-4 rounded-t bg-[#84dacb]"></span>
+                  <span class="w-3 h-6 rounded-t bg-[#69b5f2]"></span>
+                  <span class="w-3 h-5 rounded-t bg-[#6f83f5]"></span>
+                  <span class="w-3 h-8 rounded-t bg-[#a16bf3]"></span>
+                  <span class="w-3 h-9 rounded-t bg-[#ec6dc4]"></span>
+                </div>
+                <p class="font-bold text-[15px] text-[#1b1f3b] leading-snug">Learning</p>
+                <p class="text-[11px] text-[#777e96]">Modul &amp; perangkat ajar</p>
+              </div>
+            </button>
+
+            <!-- Knowledge -->
+            <button type="button" class="icon-detail text-left rounded-2xl bg-white border border-[#edf0f8] p-4 shadow-sm hover:shadow-md flex flex-col justify-between min-h-[146px]" data-info-title="Knowledge" data-info-key="knowledge" data-info-description="E-book dan referensi digital untuk memperluas wawasan, meningkatkan literasi, serta mendukung pengembangan diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Knowledge">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6f9ff6] to-[#7c62f0] text-white grid place-items-center text-lg shadow-sm">✦</span>
+                <span class="text-[10px] font-bold text-[#6152d8] bg-[#efedff] px-2 py-0.5 rounded-full">02</span>
+              </div>
+              <div class="mt-3 w-full">
+                <div class="space-y-1.5 mb-2.5" aria-hidden="true">
+                  <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-[#728cf5] to-[#b176f4]"></div>
+                  <div class="h-2 w-4/5 rounded-full bg-[#e4e8f6]"></div>
+                  <div class="h-2 w-3/5 rounded-full bg-[#edf0f9]"></div>
+                </div>
+                <p class="font-bold text-[15px] text-[#1b1f3b] leading-snug">Knowledge</p>
+                <p class="text-[11px] text-[#777e96]">E-book &amp; wawasan</p>
+              </div>
+            </button>
+
+            <!-- Digital Tools -->
+            <button type="button" class="icon-detail text-left rounded-2xl bg-white border border-[#edf0f8] p-4 shadow-sm hover:shadow-md flex flex-col justify-between min-h-[146px]" data-info-title="Digital Tools" data-info-key="digital-tools" data-info-description="Generator, template, dan alat bantu digital untuk membuat pekerjaan pendidikan maupun produktivitas menjadi lebih efektif." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Digital Tools">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6b7af5] to-[#b865ec] text-white grid place-items-center text-lg shadow-sm">⚡</span>
+                <span class="text-[10px] font-bold text-[#8a45c9] bg-[#f4eaff] px-2 py-0.5 rounded-full">03</span>
+              </div>
+              <div class="mt-3 w-full">
+                <div class="grid grid-cols-3 gap-1.5 mb-2.5" aria-hidden="true">
+                  <span class="h-6 rounded-lg bg-[#e8ecfc]"></span>
+                  <span class="h-6 rounded-lg bg-gradient-to-br from-[#6879f5] to-[#9864f2]"></span>
+                  <span class="h-6 rounded-lg bg-[#e3f6f2]"></span>
+                </div>
+                <p class="font-bold text-[15px] text-[#1b1f3b] leading-snug">Digital Tools</p>
+                <p class="text-[11px] text-[#777e96]">Generator &amp; template</p>
+              </div>
+            </button>
+
+            <!-- Growth -->
+            <button type="button" class="icon-detail text-left rounded-2xl bg-white border border-[#edf0f8] p-4 shadow-sm hover:shadow-md flex flex-col justify-between min-h-[146px]" data-info-title="Growth" data-info-key="growth" data-info-description="Konten dan sumber daya untuk mengembangkan potensi, kreativitas, karakter, dan kebiasaan bertumbuh." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Growth">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ec70c2] to-[#7c60f0] text-white grid place-items-center text-lg shadow-sm">🌱</span>
+                <span class="text-[10px] font-bold text-[#be3f99] bg-[#fdebf7] px-2 py-0.5 rounded-full">04</span>
+              </div>
+              <div class="mt-2 w-full flex items-center gap-3">
+                <svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#60a8f5"/>
+                      <stop offset="50%" stop-color="#7c5ef0"/>
+                      <stop offset="100%" stop-color="#ec68be"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="22" cy="22" r="16" fill="none" stroke="#eceff8" stroke-width="6"/>
+                  <circle cx="22" cy="22" r="16" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="78 100" transform="rotate(-90 22 22)"/>
+                </svg>
+                <div>
+                  <p class="font-bold text-[15px] text-[#1b1f3b] leading-snug">Growth</p>
+                  <p class="text-[11px] text-[#777e96]">Pengembangan diri</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating bottom-right purple pill badge -->
+        <div class="float-slow hidden sm:flex absolute -right-3 bottom-9 z-20 rounded-full bg-gradient-to-r from-[#5f6ef5] to-[#7c56ee] text-white px-4 py-2 text-[11px] font-bold shadow-xl shadow-[#6c5ce7]/35 items-center gap-2 pointer-events-none" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-[#7ef0da]"></span>
+          <span>Klik kartu untuk detail</span>
+        </div>
+
+        <!-- Floating bottom-left mini base plate -->
+        <div class="float-mid hidden sm:block absolute left-4 -bottom-2 z-10 w-24 h-5 rounded-full bg-gradient-to-r from-[#9ce5d8] via-[#7ab4f5] to-[#9b84f7] opacity-75 blur-[1px] pointer-events-none" aria-hidden="true"></div>
+      </div>
     </div>
-  </div>
-</section>
 
-<section id="tentang" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
-  <div><p class="section-kicker text-xs font-extrabold text-[#47735e] uppercase">Tentang DIGITAB</p><h2 id="aboutTitle" class="mt-4 text-4xl md:text-5xl font-extrabold leading-tight">Teknologi menjadi lebih bermakna ketika memberi manfaat.</h2></div>
-  <div><p id="aboutText" class="text-lg leading-8 text-slate-600">DIGITAB menghadirkan sumber belajar dan produk digital yang dirancang untuk membantu guru, pelajar, keluarga, dan masyarakat mengembangkan potensi. Kami percaya bahwa karya digital terbaik bukan hanya memudahkan, tetapi juga memberi nilai tambah.</p><div class="mt-7 flex flex-wrap gap-2"><span class="pill rounded-full px-4 py-2 text-sm">Pendidikan</span><span class="pill rounded-full px-4 py-2 text-sm">Literasi Digital</span><span class="pill rounded-full px-4 py-2 text-sm">Kreativitas</span><span class="pill rounded-full px-4 py-2 text-sm">Pengembangan Diri</span></div></div>
-</section>
-
-<section id="kategori" class="bg-[#eaf1e9] py-20">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8"><div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10"><div><p class="section-kicker text-xs font-extrabold text-[#47735e] uppercase">Jelajahi</p><h2 class="mt-3 text-4xl font-extrabold">Ruang untuk setiap kebutuhan.</h2></div><p class="text-slate-600 max-w-md">Pilih kategori yang sesuai dengan tujuan belajar, mengajar, atau berkarya Anda.</p></div>
-    <div id="categoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <article class="bg-white rounded-2xl p-6"><button type="button" class="icon-detail text-3xl" data-info-title="Perangkat Pembelajaran" data-info-key="perangkat-pembelajaran" data-info-description="Modul ajar, LKPD, asesmen, dan perangkat guru untuk mendukung perencanaan serta pelaksanaan pembelajaran." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Perangkat Pembelajaran">📚</button><h3 class="font-extrabold text-xl mt-5">Perangkat Pembelajaran</h3><p class="text-sm text-slate-500 mt-2">Modul ajar, LKPD, asesmen, dan perangkat guru.</p></article>
-      <article class="bg-white rounded-2xl p-6"><button type="button" class="icon-detail text-3xl" data-info-title="E-book &amp; Referensi" data-info-key="ebook-referensi" data-info-description="Bahan bacaan digital yang memuat wawasan, literasi, pengetahuan, dan pengembangan diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan E-book &amp; Referensi">📖</button><h3 class="font-extrabold text-xl mt-5">E-book &amp; Referensi</h3><p class="text-sm text-slate-500 mt-2">Wawasan, literasi, dan pengembangan diri.</p></article>
-      <article class="bg-white rounded-2xl p-6"><button type="button" class="icon-detail text-3xl" data-info-title="Tools &amp; Template" data-info-key="tools-template" data-info-description="Alat bantu digital dan template siap pakai untuk mendukung pekerjaan guru, pengelolaan kegiatan, dan produktivitas." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Tools &amp; Template">🧩</button><h3 class="font-extrabold text-xl mt-5">Tools &amp; Template</h3><p class="text-sm text-slate-500 mt-2">Alat bantu digital untuk kerja lebih efektif.</p></article>
-      <article class="bg-white rounded-2xl p-6"><button type="button" class="icon-detail text-3xl" data-info-title="Kreativitas &amp; Growth" data-info-key="kreativitas-growth" data-info-description="Inspirasi dan sumber daya untuk mengembangkan kreativitas serta potensi diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Kreativitas &amp; Growth">🌱</button><h3 class="font-extrabold text-xl mt-5">Kreativitas &amp; Growth</h3><p class="text-sm text-slate-500 mt-2">Inspirasi untuk bertumbuh dan menghasilkan karya.</p></article>
+    <!-- Smooth wave transition to white -->
+    <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" class="w-full h-[64px] md:h-[96px]" preserveAspectRatio="none">
+        <path d="M0,74 C260,12 520,104 820,66 C1110,28 1300,72 1440,42 L1440,110 L0,110 Z" fill="#ffffff"/>
+      </svg>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="unggulan" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 md:py-28">
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10"><div><p class="section-kicker text-xs font-extrabold text-[#47735e] uppercase">Pilihan DIGITAB</p><h2 class="mt-3 text-4xl md:text-5xl font-extrabold">Temukan karya favorit Anda.</h2></div><a id="allProducts" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="font-bold text-[#245541] hover:underline">Lihat seluruh katalog ↗</a></div>
-  <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    <article class="product-card bg-white rounded-3xl overflow-hidden border border-slate-100"><div class="h-44 bg-[#d9f4e8] grid place-items-center text-6xl"><button type="button" class="icon-detail" data-info-key="learning" data-info-title="Modul Ajar Bahasa Arab" data-info-description="Perangkat pembelajaran untuk mendukung proses mengajar." data-info-category="Perangkat Pembelajaran" data-info-url="https://lynk.id/digitab" aria-label="Buka penjelasan Modul Ajar Bahasa Arab">📝</button></div><div class="p-6"><span class="text-xs font-bold text-[#47735e]">PERANGKAT PEMBELAJARAN</span><h3 class="font-extrabold text-xl mt-2">Modul Ajar Bahasa Arab</h3><p class="text-sm text-slate-500 mt-2">Perangkat pembelajaran untuk mendukung proses mengajar.</p><a href="https://lynk.id/digitab" target="_blank" rel="noopener" class="inline-flex mt-5 font-extrabold text-[#245541]">Lihat produk ↗</a></div></article>
-    <article class="product-card bg-white rounded-3xl overflow-hidden border border-slate-100"><div class="h-44 bg-[#f3e8ce] grid place-items-center text-6xl"><button type="button" class="icon-detail" data-info-key="knowledge" data-info-title="Generasi Alfa Mengalahkan Mental Block" data-info-description="Membangun growth mindset, karakter, dan kesiapan menghadapi era AI." data-info-category="E-book" data-info-url="https://lynk.id/digitab/v53qj5dgq80r" aria-label="Buka penjelasan Generasi Alfa Mengalahkan Mental Block">📘</button></div><div class="p-6"><span class="text-xs font-bold text-[#47735e]">E-BOOK</span><h3 class="font-extrabold text-xl mt-2">Generasi Alfa Mengalahkan Mental Block</h3><p class="text-sm text-slate-500 mt-2">Membangun growth mindset, karakter, dan kesiapan menghadapi era AI.</p><a href="https://lynk.id/digitab/v53qj5dgq80r" target="_blank" rel="noopener" class="inline-flex mt-5 font-extrabold text-[#245541]">Lihat produk ↗</a></div></article>
-    <article class="product-card bg-white rounded-3xl overflow-hidden border border-slate-100"><div class="h-44 bg-[#e5ddf7] grid place-items-center text-6xl"><button type="button" class="icon-detail" data-info-key="growth" data-info-title="Old Soul di Era Digital" data-info-description="Psikologi modern, spiritualitas, dan seni menemukan makna hidup." data-info-category="E-book" data-info-url="https://lynk.id/digitab/wjzrpz9vdrdx" aria-label="Buka penjelasan Old Soul di Era Digital">🌿</button></div><div class="p-6"><span class="text-xs font-bold text-[#47735e]">E-BOOK</span><h3 class="font-extrabold text-xl mt-2">Old Soul di Era Digital</h3><p class="text-sm text-slate-500 mt-2">Psikologi modern, spiritualitas, dan seni menemukan makna hidup.</p><a href="https://lynk.id/digitab/wjzrpz9vdrdx" target="_blank" rel="noopener" class="inline-flex mt-5 font-extrabold text-[#245541]">Lihat produk ↗</a></div></article>
-  </div>
-  <p id="productNote" class="text-xs text-slate-400 mt-5">Katalog produk dapat diperbarui melalui Google Sheets.</p>
-</section>
+  <!-- LAYANAN / KATEGORI (mirrors "Our Services") -->
+  <section id="kategori" class="bg-white pt-10 pb-20 md:pt-14 md:pb-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12 md:mb-14">
+        <div class="flex items-center justify-center gap-2 mb-3" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-[#c9d2f4]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#6c5ce7]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#7fd8c7]"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1b1f3b]">Layanan &amp; Kategori</h2>
+        <p class="mt-3 text-[15px] text-[#6c7288]">Pilih kategori yang sesuai dengan tujuan belajar, mengajar, atau berkarya Anda.</p>
+      </div>
 
-<section class="px-5 lg:px-8 pb-20"><div class="max-w-7xl mx-auto rounded-[2rem] hero-bg text-white p-9 md:p-14 relative overflow-hidden"><div class="absolute right-0 top-0 w-72 h-72 rounded-full border-[45px] border-white/5 translate-x-1/3 -translate-y-1/3 pointer-events-none"></div><div class="relative max-w-3xl"><p class="section-kicker text-xs font-extrabold text-[#c6f36a] uppercase">Mulai dari sini</p><h2 id="bannerTitle" class="mt-4 text-4xl md:text-5xl font-extrabold">Satu langkah kecil. Banyak kemungkinan baru.</h2><p id="bannerText" class="mt-5 text-emerald-50/75 text-lg">Jelajahi koleksi DIGITAB dan temukan sumber daya digital yang membantu Anda bergerak lebih jauh.</p><a id="bannerCta" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="inline-flex mt-8 btn-primary rounded-full px-7 py-4 font-extrabold">Kunjungi Toko DIGITAB ↗</a></div></div></section>
+      <div id="categoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-0 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="Perangkat Pembelajaran" data-info-key="perangkat-pembelajaran" data-info-description="Modul ajar, LKPD, asesmen, dan perangkat guru untuk mendukung perencanaan serta pelaksanaan pembelajaran." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Perangkat Pembelajaran">
+            <span class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/15"></span>
+            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">📚</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-bold text-[19px] text-[#1b1f3b]">Perangkat Pembelajaran</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Modul ajar, LKPD, asesmen, dan perangkat guru.</p>
+            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="Perangkat Pembelajaran" data-info-key="perangkat-pembelajaran" data-info-description="Modul ajar, LKPD, asesmen, dan perangkat guru untuk mendukung perencanaan serta pelaksanaan pembelajaran." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-1 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="E-book &amp; Referensi" data-info-key="ebook-referensi" data-info-description="Bahan bacaan digital yang memuat wawasan, literasi, pengetahuan, dan pengembangan diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan E-book &amp; Referensi">
+            <span class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-white/15"></span>
+            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">📖</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-bold text-[19px] text-[#1b1f3b]">E-book &amp; Referensi</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Wawasan, literasi, dan pengembangan diri.</p>
+            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="E-book &amp; Referensi" data-info-key="ebook-referensi" data-info-description="Bahan bacaan digital yang memuat wawasan, literasi, pengetahuan, dan pengembangan diri." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-2 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="Tools &amp; Template" data-info-key="tools-template" data-info-description="Alat bantu digital dan template siap pakai untuk mendukung pekerjaan guru, pengelolaan kegiatan, dan produktivitas." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Tools &amp; Template">
+            <span class="absolute right-4 top-3 w-12 h-12 rounded-full bg-white/20"></span>
+            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">🧩</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-bold text-[19px] text-[#1b1f3b]">Tools &amp; Template</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Alat bantu digital untuk kerja lebih efektif.</p>
+            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="Tools &amp; Template" data-info-key="tools-template" data-info-description="Alat bantu digital dan template siap pakai untuk mendukung pekerjaan guru, pengelolaan kegiatan, dan produktivitas." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="service-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-3 h-40 w-full grid place-items-center relative overflow-hidden" data-info-title="Kreativitas &amp; Growth" data-info-key="kreativitas-growth" data-info-description="Inspirasi dan sumber daya untuk mengembangkan kreativitas serta potensi diri." data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan Kreativitas &amp; Growth">
+            <span class="absolute -left-5 -bottom-5 w-20 h-20 rounded-full bg-white/15"></span>
+            <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">🌱</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-bold text-[19px] text-[#1b1f3b]">Kreativitas &amp; Growth</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Inspirasi untuk bertumbuh dan menghasilkan karya.</p>
+            <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-title="Kreativitas &amp; Growth" data-info-key="kreativitas-growth" data-info-description="Inspirasi dan sumber daya untuk mengembangkan kreativitas serta potensi diri." data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="bg-[#f6f8fe] border-y border-[#edf0f9] py-20 md:py-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        <p class="text-xs font-bold tracking-[.16em] text-[#6c5ce7] uppercase">Tentang DIGITAB</p>
+        <h2 id="aboutTitle" class="mt-3 text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-[#1b1f3b]">
+          Teknologi menjadi lebih bermakna ketika memberi manfaat.
+        </h2>
+      </div>
+      <div>
+        <p id="aboutText" class="text-[16px] leading-8 text-[#6c7288]">
+          DIGITAB menghadirkan sumber belajar dan produk digital yang dirancang untuk membantu guru, pelajar, keluarga, dan masyarakat mengembangkan potensi. Kami percaya bahwa karya digital terbaik bukan hanya memudahkan, tetapi juga memberi nilai tambah.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-2.5">
+          <span class="rounded-full bg-white border border-[#e3e7f4] px-4 py-1.5 text-xs font-semibold text-[#3f4662] shadow-sm">Pendidikan</span>
+          <span class="rounded-full bg-white border border-[#e3e7f4] px-4 py-1.5 text-xs font-semibold text-[#3f4662] shadow-sm">Literasi Digital</span>
+          <span class="rounded-full bg-white border border-[#e3e7f4] px-4 py-1.5 text-xs font-semibold text-[#3f4662] shadow-sm">Kreativitas</span>
+          <span class="rounded-full bg-white border border-[#e3e7f4] px-4 py-1.5 text-xs font-semibold text-[#3f4662] shadow-sm">Pengembangan Diri</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK UNGGULAN (3-column card grid matching reference rhythm) -->
+  <section id="unggulan" class="bg-white py-20 md:py-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="text-xs font-bold tracking-[.16em] text-[#6c5ce7] uppercase">Pilihan DIGITAB</p>
+          <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1b1f3b]">Temukan karya favorit Anda.</h2>
+        </div>
+        <a id="allProducts" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7] hover:underline">
+          Lihat seluruh katalog <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-0 h-44 w-full grid place-items-center relative overflow-hidden" data-info-key="learning" data-info-title="Modul Ajar Bahasa Arab" data-info-description="Perangkat pembelajaran untuk mendukung proses mengajar." data-info-category="Perangkat Pembelajaran" data-info-url="https://lynk.id/digitab" aria-label="Buka penjelasan Modul Ajar Bahasa Arab">
+            <span class="w-28 h-20 rounded-2xl bg-white/95 shadow-xl grid place-items-center text-5xl">📝</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold tracking-[.08em] text-[#6c5ce7] uppercase">Perangkat Pembelajaran</span>
+            <h3 class="font-bold text-xl mt-2 text-[#1b1f3b]">Modul Ajar Bahasa Arab</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Perangkat pembelajaran untuk mendukung proses mengajar.</p>
+            <a href="https://lynk.id/digitab" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]">Lihat produk <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-1 h-44 w-full grid place-items-center relative overflow-hidden" data-info-key="knowledge" data-info-title="Generasi Alfa Mengalahkan Mental Block" data-info-description="Membangun growth mindset, karakter, dan kesiapan menghadapi era AI." data-info-category="E-book" data-info-url="https://lynk.id/digitab/v53qj5dgq80r" aria-label="Buka penjelasan Generasi Alfa Mengalahkan Mental Block">
+            <span class="w-28 h-20 rounded-2xl bg-white/95 shadow-xl grid place-items-center text-5xl">📘</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold tracking-[.08em] text-[#6c5ce7] uppercase">E-book</span>
+            <h3 class="font-bold text-xl mt-2 text-[#1b1f3b]">Generasi Alfa Mengalahkan Mental Block</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Membangun growth mindset, karakter, dan kesiapan menghadapi era AI.</p>
+            <a href="https://lynk.id/digitab/v53qj5dgq80r" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]">Lihat produk <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" class="icon-detail card-art-2 h-44 w-full grid place-items-center relative overflow-hidden" data-info-key="growth" data-info-title="Old Soul di Era Digital" data-info-description="Psikologi modern, spiritualitas, dan seni menemukan makna hidup." data-info-category="E-book" data-info-url="https://lynk.id/digitab/wjzrpz9vdrdx" aria-label="Buka penjelasan Old Soul di Era Digital">
+            <span class="w-28 h-20 rounded-2xl bg-white/95 shadow-xl grid place-items-center text-5xl">🌿</span>
+          </button>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold tracking-[.08em] text-[#6c5ce7] uppercase">E-book</span>
+            <h3 class="font-bold text-xl mt-2 text-[#1b1f3b]">Old Soul di Era Digital</h3>
+            <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">Psikologi modern, spiritualitas, dan seni menemukan makna hidup.</p>
+            <a href="https://lynk.id/digitab/wjzrpz9vdrdx" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]">Lihat produk <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p id="productNote" class="text-xs text-[#8d94ab] mt-6">Katalog produk dapat diperbarui langsung melalui Google Sheets.</p>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="px-5 lg:px-8 pb-20">
+    <div class="max-w-7xl mx-auto rounded-[28px] banner-grad text-white p-9 md:p-14 relative overflow-hidden shadow-2xl shadow-[#6c5ce7]/25">
+      <div class="absolute right-0 top-0 w-72 h-72 rounded-full border-[40px] border-white/10 translate-x-1/3 -translate-y-1/3 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-2xl">
+        <p class="text-xs font-bold tracking-[.16em] text-white/80 uppercase">Mulai dari sini</p>
+        <h2 id="bannerTitle" class="mt-3 text-3xl sm:text-4xl md:text-[42px] leading-tight font-extrabold tracking-tight">Satu langkah kecil. Banyak kemungkinan baru.</h2>
+        <p id="bannerText" class="mt-4 text-white/85 text-[16px] leading-7">Jelajahi koleksi DIGITAB dan temukan sumber daya digital yang membantu Anda bergerak lebih jauh.</p>
+        <a id="bannerCta" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-7 bg-white text-[#5849d6] hover:bg-[#f4f2ff] transition-colors rounded-lg px-7 py-3.5 text-sm font-bold shadow-lg shadow-black/10">
+          Kunjungi Toko DIGITAB <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer id="kontak" class="bg-[#102b25] text-white">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14 grid md:grid-cols-2 gap-10"><div><div class="brand font-extrabold tracking-[.2em] text-2xl">DIGITAB</div><p id="footerTagline" class="text-emerald-100/65 mt-3 max-w-sm">Digital for Learn — karya digital untuk belajar, berkarya, dan bertumbuh.</p><p id="copyright" class="text-xs text-emerald-100/40 mt-8">© 2026 DIGITAB. All rights reserved.</p></div><div class="md:text-right"><p class="font-extrabold text-lg">Terhubung dengan DIGITAB</p><p class="text-sm text-emerald-100/65 mt-2">Temukan katalog dan informasi produk terbaru melalui toko resmi kami.</p><a id="footerLink" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="inline-flex mt-5 text-[#c6f36a] font-bold">lynk.id/digitab ↗</a></div></div>
+<footer id="kontak" class="bg-[#f6f8fd] border-t border-[#e8ecf6]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#1b1f3b] text-white grid place-items-center">
+          <svg viewBox="0 0 28 28" class="w-5 h-5" fill="none" aria-hidden="true">
+            <path d="M14 3.2L23.2 8.5V19.5L14 24.8L4.8 19.5V8.5L14 3.2Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="14" cy="14" r="3.6" fill="white"/>
+          </svg>
+        </span>
+        <span class="brand font-extrabold tracking-tight text-xl text-[#1b1f3b]">DIGITAB</span>
+      </div>
+      <p id="footerTagline" class="text-sm text-[#6c7288] mt-3 max-w-sm leading-6">Digital for Learn — karya digital untuk belajar, berkarya, dan bertumbuh.</p>
+      <p id="copyright" class="text-xs text-[#9096ad] mt-6">© 2026 DIGITAB. All rights reserved.</p>
+    </div>
+    <div class="md:text-right">
+      <p class="font-bold text-base text-[#1b1f3b]">Terhubung dengan DIGITAB</p>
+      <p class="text-sm text-[#6c7288] mt-2">Temukan katalog dan informasi produk terbaru melalui toko resmi kami.</p>
+      <a id="footerLink" href="https://lynk.id/digitab" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-[#6c5ce7] hover:text-[#4d3dc7]">
+        lynk.id/digitab <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
 </footer>
-<div id="toast" role="status" aria-live="polite" class="toast hide fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#102b25] text-white px-5 py-3 rounded-full shadow-xl text-sm"></div>
+
+<div id="toast" role="status" aria-live="polite" class="toast hide fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1b1f3b] text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium"></div>
 
 <script>
 const DEFAULTS = {
@@ -106,7 +547,7 @@ const DEFAULTS = {
     brand: "DIGITAB",
     tagline: "Digital for Learn",
     heroEyebrow: "DIGITAL PRODUCTS • LEARNING • CREATIVITY",
-    heroTitle: "Belajar, berkarya, dan bertumbuh <span class='text-[#c6f36a]'>tanpa batas.</span>",
+    heroTitle: "Belajar, berkarya, dan bertumbuh <span>tanpa batas.</span>",
     heroSubtitle: "Temukan produk digital pilihan untuk mendukung pembelajaran, pengembangan diri, dan kreativitas di era digital.",
     aboutTitle: "Teknologi menjadi lebih bermakna ketika memberi manfaat.",
     aboutText: "DIGITAB menghadirkan sumber belajar dan produk digital yang dirancang untuk membantu guru, pelajar, keluarga, dan masyarakat mengembangkan potensi. Kami percaya bahwa karya digital terbaik bukan hanya memudahkan, tetapi juga memberi nilai tambah.",
@@ -206,12 +647,22 @@ function renderCategories(items) {
   if (!items?.length) return;
   const grid = $("#categoryGrid");
   if (!grid) return;
-  grid.innerHTML = items.map(c => {
+  grid.innerHTML = items.map((c, idx) => {
     const key = c.contentId || slugify(c.name);
-    return `<article class="bg-white rounded-2xl p-6">
-      <button type="button" class="icon-detail text-3xl" data-info-key="${escapeHtml(key)}" data-info-title="${escapeHtml(c.name || "Kategori")}" data-info-description="${escapeHtml(c.description || "Informasi kategori DIGITAB.")}" data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan ${escapeHtml(c.name || "Kategori")}">${escapeHtml(c.icon || "✦")}</button>
-      <h3 class="font-extrabold text-xl mt-5">${escapeHtml(c.name || "Kategori")}</h3>
-      <p class="text-sm text-slate-500 mt-2">${escapeHtml(c.description || "")}</p>
+    const artClass = `card-art-${idx % 4}`;
+    const title = escapeHtml(c.name || "Kategori");
+    const desc = escapeHtml(c.description || "Informasi kategori DIGITAB.");
+    const icon = escapeHtml(c.icon || "✦");
+    return `<article class="service-card rounded-2xl overflow-hidden flex flex-col">
+      <button type="button" class="icon-detail ${artClass} h-40 w-full grid place-items-center relative overflow-hidden" data-info-key="${escapeHtml(key)}" data-info-title="${title}" data-info-description="${desc}" data-info-category="Kategori DIGITAB" aria-label="Buka penjelasan ${title}">
+        <span class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/15"></span>
+        <span class="w-24 h-16 rounded-xl bg-white/95 shadow-lg grid place-items-center text-4xl">${icon}</span>
+      </button>
+      <div class="p-6 flex-1 flex flex-col">
+        <h3 class="font-bold text-[19px] text-[#1b1f3b]">${title}</h3>
+        <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">${escapeHtml(c.description || "")}</p>
+        <button type="button" class="icon-detail mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]" data-info-key="${escapeHtml(key)}" data-info-title="${title}" data-info-description="${desc}" data-info-category="Kategori DIGITAB">Selengkapnya <span aria-hidden="true">→</span></button>
+      </div>
     </article>`;
   }).join("");
 }
@@ -221,18 +672,23 @@ function renderProducts(items) {
   if (!active.length) return;
   const grid = $("#productGrid");
   if (!grid) return;
-  grid.innerHTML = active.slice(0, 6).map(p => {
+  grid.innerHTML = active.slice(0, 6).map((p, idx) => {
     const key = p.contentId || p.id || slugify(p.name);
+    const artClass = `card-art-${idx % 4}`;
     const url = safeUrl(p.url || "https://lynk.id/digitab");
-    return `<article class="product-card bg-white rounded-3xl overflow-hidden border border-slate-100">
-      <div class="h-44 bg-[#eaf1e9] grid place-items-center text-6xl">
-        <button type="button" class="icon-detail" data-info-key="${escapeHtml(key)}" data-info-title="${escapeHtml(p.name || "Produk DIGITAB")}" data-info-description="${escapeHtml(p.description || "Produk digital DIGITAB.")}" data-info-category="${escapeHtml(p.category || "Produk Digital")}" data-info-url="${escapeHtml(url)}" aria-label="Buka penjelasan ${escapeHtml(p.name || "Produk DIGITAB")}">${escapeHtml(p.icon || "✦")}</button>
-      </div>
-      <div class="p-6">
-        <span class="text-xs font-bold text-[#47735e]">${escapeHtml((p.category || "DIGITAL PRODUCT").toUpperCase())}</span>
-        <h3 class="font-extrabold text-xl mt-2">${escapeHtml(p.name || "Produk DIGITAB")}</h3>
-        <p class="text-sm text-slate-500 mt-2">${escapeHtml(p.description || "")}</p>
-        <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="inline-flex mt-5 font-extrabold text-[#245541]">Lihat produk ↗</a>
+    const title = escapeHtml(p.name || "Produk DIGITAB");
+    const desc = escapeHtml(p.description || "Produk digital DIGITAB.");
+    const cat = escapeHtml(p.category || "Produk Digital");
+    const icon = escapeHtml(p.icon || "✦");
+    return `<article class="product-card rounded-2xl overflow-hidden flex flex-col">
+      <button type="button" class="icon-detail ${artClass} h-44 w-full grid place-items-center relative overflow-hidden" data-info-key="${escapeHtml(key)}" data-info-title="${title}" data-info-description="${desc}" data-info-category="${cat}" data-info-url="${escapeHtml(url)}" aria-label="Buka penjelasan ${title}">
+        <span class="w-28 h-20 rounded-2xl bg-white/95 shadow-xl grid place-items-center text-5xl">${icon}</span>
+      </button>
+      <div class="p-6 flex-1 flex flex-col">
+        <span class="text-[11px] font-bold tracking-[.08em] text-[#6c5ce7] uppercase">${cat}</span>
+        <h3 class="font-bold text-xl mt-2 text-[#1b1f3b]">${title}</h3>
+        <p class="text-sm leading-6 text-[#6c7288] mt-2 flex-1">${escapeHtml(p.description || "")}</p>
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#6c5ce7] hover:text-[#4d3dc7]">Lihat produk <span aria-hidden="true">↗</span></a>
       </div>
     </article>`;
   }).join("");
@@ -296,7 +752,7 @@ function openInfoWindow(title, description, category = "Informasi DIGITAB", prod
   const buttonLabel = p.buttonLabel || "Jelajahi di DIGITAB";
   const bodyHtml = renderContentText(p.body || description || "");
   const media = safeUrl(p.mediaUrl || "");
-  const commonCss = `*{box-sizing:border-box}body{margin:0;background:#f7f7f0;color:#18241f;font-family:Arial,sans-serif;line-height:1.75}.top{background:#102b25;color:#fff;padding:22px 7%;display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:#c6f36a;color:#102b25;display:grid;place-items:center;font-size:22px;font-weight:800}.brand{font-weight:800;letter-spacing:3px}.wrap{max-width:920px;margin:45px auto;padding:0 22px}.label{color:#47735e;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.panel{background:#fff;border:1px solid #e2e9e1;border-radius:24px;padding:clamp(22px,5vw,42px);margin-top:16px;box-shadow:0 15px 40px #102b2510}h1{font-size:clamp(29px,5vw,44px);line-height:1.2;margin:10px 0 18px;color:#102b25}p,li{font-size:16px;color:#53635a}ul{padding-left:23px}.media{width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;border-radius:14px;background:#edf2eb}.btn{display:inline-block;margin-top:24px;background:#c6f36a;color:#102b25;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:30px}.foot{margin-top:30px;color:#839087;font-size:12px}@media(max-width:600px){.wrap{margin:25px auto}}`;
+  const commonCss = `*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#1b1f3b;font-family:Inter,Arial,sans-serif;line-height:1.75}.top{background:#fff;border-bottom:1px solid #e8ecf6;padding:18px 7%;display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:12px;background:#1b1f3b;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800}.brand{font-weight:800;letter-spacing:.08em;color:#1b1f3b}small{color:#6c7288}.wrap{max-width:860px;margin:44px auto;padding:0 22px}.label{color:#6c5ce7;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.panel{background:#fff;border:1px solid #e8ecf6;border-radius:24px;padding:clamp(24px,5vw,44px);margin-top:14px;box-shadow:0 20px 50px -24px rgba(27,31,59,.18)}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:10px 0 18px;color:#1b1f3b}p,li{font-size:16px;color:#5a6178}ul{padding-left:22px}.media{width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;border-radius:14px;background:#f2f4fb}.btn{display:inline-block;margin-top:24px;background:linear-gradient(135deg,#6f5ef0,#5c4ce2);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:10px;box-shadow:0 12px 24px -10px rgba(108,92,231,.5)}.foot{margin-top:28px;color:#8c93aa;font-size:12px}@media(max-width:600px){.wrap{margin:24px auto}}`;
 
   if (type === "website") {
     if (target === "#") {
@@ -318,7 +774,7 @@ function openInfoWindow(title, description, category = "Informasi DIGITAB", prod
 
   const cta = target !== "#" ? `<a class="btn" href="${escapeHtml(target)}" target="_blank" rel="noopener">${escapeHtml(buttonLabel)} ↗</a>` : "";
   win.document.open();
-  win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)} — DIGITAB</title><style>${commonCss}.copy{margin-top:20px}.notice{padding:18px;background:#fff4d9;border-radius:12px}</style></head><body><header class="top"><div class="logo">D</div><div><div class="brand">DIGITAB</div><small>Digital for Learn</small></div></header><main class="wrap"><div class="label">${escapeHtml(pageCategory)} · ${escapeHtml(type)}</div><section class="panel"><h1>${escapeHtml(pageTitle)}</h1>${content}${cta}</section><div class="foot">© 2026 DIGITAB Publishing · Digital for Learn</div></main></body></html>`);
+  win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)} — DIGITAB</title><style>${commonCss}.copy{margin-top:20px}.notice{padding:18px;background:#f0edff;border-radius:12px;color:#4f41c8}</style></head><body><header class="top"><div class="logo">D</div><div><div class="brand">DIGITAB</div><small>Digital for Learn</small></div></header><main class="wrap"><div class="label">${escapeHtml(pageCategory)} · ${escapeHtml(type)}</div><section class="panel"><h1>${escapeHtml(pageTitle)}</h1>${content}${cta}</section><div class="foot">© 2026 DIGITAB Publishing · Digital for Learn</div></main></body></html>`);
   win.document.close();
   try { win.opener = null; } catch (e) {}
 }
@@ -404,10 +860,11 @@ function updateConnection() {
   const connected = !!apiUrl;
   const btn = $("#connectBtn");
   if (!btn) return;
-  btn.textContent = connected ? "Sheets Terhubung ✓" : "Hubungkan Sheets";
+  btn.textContent = connected ? "Sheets ✓" : "Hubungkan";
+  btn.title = connected ? "Google Sheets terhubung — klik untuk ubah URL" : "Hubungkan ke Google Sheets";
   btn.className = connected
-    ? "text-xs font-bold rounded-full px-4 py-2 bg-emerald-100 text-emerald-800 cursor-pointer"
-    : "text-xs font-bold rounded-full px-4 py-2 bg-slate-100 text-slate-600 cursor-pointer";
+    ? "text-xs font-semibold rounded-full px-3 py-1.5 bg-[#efedff] text-[#5c4ce2] border border-[#ddd7ff] hover:bg-[#e5e0ff] transition-colors cursor-pointer"
+    : "text-xs font-semibold rounded-full px-3 py-1.5 bg-[#f4f6fb] text-[#6c7288] border border-[#e5e9f4] hover:bg-[#ebeff8] transition-colors cursor-pointer";
 }
 
 function addToolbar() {
@@ -417,17 +874,16 @@ function addToolbar() {
   btn.id = "connectBtn";
   btn.type = "button";
   btn.onclick = connectSheets;
-  btn.className = "text-xs font-bold rounded-full px-4 py-2 bg-slate-100 text-slate-600 cursor-pointer";
-  btn.textContent = "Hubungkan Sheets";
 
   const refresh = document.createElement("button");
   refresh.type = "button";
-  refresh.textContent = "Tarik Data";
-  refresh.className = "hidden sm:inline text-xs font-bold text-emerald-100 hover:text-[#c6f36a] cursor-pointer";
+  refresh.textContent = "↻ Tarik";
+  refresh.title = "Muat ulang data dari Google Sheets";
+  refresh.className = "hidden sm:inline text-xs font-semibold text-[#6c7288] hover:text-[#6c5ce7] transition-colors cursor-pointer";
   refresh.onclick = loadFromSheets;
 
   const group = document.createElement("div");
-  group.className = "flex items-center gap-2";
+  group.className = "flex items-center gap-2 ml-auto lg:ml-0";
   group.append(refresh, btn);
   nav.insertBefore(group, nav.lastElementChild);
 }
